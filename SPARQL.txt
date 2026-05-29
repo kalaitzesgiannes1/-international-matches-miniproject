@@ -1,0 +1,63 @@
+						#1 Matches' Info
+PREFIX ex: <http://example.com/ontology/>
+
+SELECT ?match ?homeTeam ?awayTeam ?homeScore ?awayScore ?goalDifference ?outcome
+WHERE {
+  ?match a ex:Match ;
+         ex:hasHomeTeam ?homeTeam ;
+         ex:hasAwayTeam ?awayTeam ;
+         ex:homeTeamScore ?homeScore ;
+         ex:awayTeamScore ?awayScore ;
+         ex:goalDifference ?goalDifference ;
+         ex:matchOutcomeCategory ?outcome .
+}
+LIMIT 20
+
+						#2 Best Teams for Home Matches
+PREFIX ex: <http://example.com/ontology/>
+
+SELECT ?homeTeam (COUNT(?match) AS ?wins)
+WHERE {
+  ?match a ex:Match ;
+         ex:hasHomeTeam ?homeTeam ;
+         ex:matchOutcomeCategory ex:HomeWin .
+}
+GROUP BY ?homeTeam
+ORDER BY DESC(?wins)
+LIMIT 20
+
+						#3 Count Matches per Tournament
+PREFIX ex: <http://example.com/ontology/>
+
+SELECT ?tournament (COUNT(?match) AS ?matches)
+WHERE {
+  ?match a ex:Match ;
+         ex:tournament ?tournament .
+}
+GROUP BY ?tournament
+ORDER BY DESC(?matches)
+LIMIT 20
+
+						#4 Biggest goal difference Matches
+PREFIX ex: <http://example.com/ontology/>
+SELECT ?match ?homeTeam ?awayTeam ?goalDifference ?outcome
+WHERE {
+  ?match a ex:Match ;
+         ex:hasHomeTeam ?homeTeam ;
+         ex:hasAwayTeam ?awayTeam ;
+         ex:goalDifference ?goalDifference ;
+         ex:matchOutcomeCategory ?outcome .
+}
+ORDER BY DESC(ABS(?goalDifference))
+LIMIT 20
+
+
+						#5 Count teams per Continent
+PREFIX ex: <http://example.com/ontology/>
+SELECT ?continent (COUNT(?team) AS ?teams)
+WHERE {
+  ?team a ex:Team ;
+        ex:continent ?continent .
+}
+GROUP BY ?continent
+ORDER BY DESC(?teams)

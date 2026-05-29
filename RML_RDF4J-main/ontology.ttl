@@ -1,0 +1,118 @@
+@prefix ex: <http://example.com/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.com/ontology/>
+    rdf:type owl:Ontology .
+
+### Classes
+ex:Match rdf:type owl:Class .
+ex:Team rdf:type owl:Class .
+ex:Tournament rdf:type owl:Class .
+ex:Location rdf:type owl:Class .
+ex:City rdf:type owl:Class .
+ex:Country rdf:type owl:Class .
+ex:Continent rdf:type owl:Class .
+
+### Subclasses
+ex:City rdfs:subClassOf ex:Location .
+ex:Country rdfs:subClassOf ex:Location .
+
+### Object properties
+ex:hasHomeTeam rdf:type owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range ex:Team .
+
+ex:hasAwayTeam rdf:type owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range ex:Team .
+
+ex:hasTournament rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range ex:Tournament .
+
+ex:playedInCity rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range ex:City .
+
+ex:playedInCountry rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range ex:Country .
+
+ex:hasContinent rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Team ;
+    rdfs:range ex:Continent .
+
+### Data properties
+ex:matchDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range xsd:string .
+
+ex:homeTeamScore rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range xsd:integer .
+
+ex:awayTeamScore rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range xsd:integer .
+
+ex:neutralLocation rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range xsd:boolean .
+
+ex:shootOut rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range xsd:string .
+
+ex:homeTeamResult rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Match ;
+    rdfs:range xsd:string .
+
+ex:teamName rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Team ;
+    rdfs:range xsd:string .
+
+ex:fifaRank rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Team ;
+    rdfs:range xsd:integer .
+
+ex:totalFifaPoints rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Team ;
+    rdfs:range xsd:integer .
+
+ex:tournamentName rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Tournament ;
+    rdfs:range xsd:string .
+
+### Keys
+ex:Team owl:hasKey ( ex:teamName ) .
+ex:Tournament owl:hasKey ( ex:tournamentName ) .
+
+### Restrictions
+ex:Match rdfs:subClassOf
+    [ rdf:type owl:Restriction ;
+      owl:onProperty ex:hasHomeTeam ;
+      owl:someValuesFrom ex:Team
+    ],
+    [ rdf:type owl:Restriction ;
+      owl:onProperty ex:hasAwayTeam ;
+      owl:someValuesFrom ex:Team
+    ],
+    [ rdf:type owl:Restriction ;
+      owl:onProperty ex:hasTournament ;
+      owl:someValuesFrom ex:Tournament
+    ] .
+
+### Disjointness
+ex:Match owl:disjointWith ex:Team .
+ex:Match owl:disjointWith ex:Tournament .
+ex:Team owl:disjointWith ex:Tournament .
+
+### Inverse properties
+ex:isHomeTeamOf rdf:type owl:ObjectProperty ;
+    owl:inverseOf ex:hasHomeTeam .
+
+ex:isAwayTeamOf rdf:type owl:ObjectProperty ;
+    owl:inverseOf ex:hasAwayTeam .

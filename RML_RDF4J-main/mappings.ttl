@@ -1,0 +1,210 @@
+@base <http://example.com/international-matches/> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.com/ontology/> .
+
+<#MatchMapping>
+    rml:logicalSource [
+        rml:source "international_matches.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+
+    rr:subjectMap [
+        rr:template "http://example.com/international-matches/match/{date}/{home_team}/{away_team}" ;
+        rr:class ex:Match
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:matchDate ;
+        rr:objectMap [
+            rml:reference "date" ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:homeTeamScore ;
+        rr:objectMap [
+            rml:reference "home_team_score" ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:awayTeamScore ;
+        rr:objectMap [
+            rml:reference "away_team_score" ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:tournament ;
+        rr:objectMap [
+            rr:template "http://example.com/international-matches/tournament/{tournament}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:city ;
+        rr:objectMap [
+            rml:reference "city" ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:country ;
+        rr:objectMap [
+            rml:reference "country" ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:neutralLocation ;
+        rr:objectMap [
+            rml:reference "neutral_location" ;
+            rr:datatype xsd:boolean
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:shootOut ;
+        rr:objectMap [
+            rml:reference "shoot_out" ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:homeTeamResult ;
+        rr:objectMap [
+            rml:reference "home_team_result" ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:hasHomeTeam ;
+        rr:objectMap [
+            rr:template "http://example.com/international-matches/team/{home_team}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:hasAwayTeam ;
+        rr:objectMap [
+            rr:template "http://example.com/international-matches/team/{away_team}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#HomeTeamMapping>
+    rml:logicalSource [
+        rml:source "international_matches.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+
+    rr:subjectMap [
+        rr:template "http://example.com/international-matches/team/{home_team}" ;
+        rr:class ex:Team
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:teamName ;
+        rr:objectMap [
+            rml:reference "home_team" ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:continent ;
+        rr:objectMap [
+            rml:reference "home_team_continent" ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:fifaRank ;
+        rr:objectMap [
+            rml:reference "home_team_fifa_rank" ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:totalFifaPoints ;
+        rr:objectMap [
+            rml:reference "home_team_total_fifa_points" ;
+            rr:datatype xsd:integer
+        ]
+    ] .
+
+<#AwayTeamMapping>
+    rml:logicalSource [
+        rml:source "international_matches.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+
+    rr:subjectMap [
+        rr:template "http://example.com/international-matches/team/{away_team}" ;
+        rr:class ex:Team
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:teamName ;
+        rr:objectMap [
+            rml:reference "away_team" ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:continent ;
+        rr:objectMap [
+            rml:reference "away_team_continent" ;
+            rr:datatype xsd:string
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:fifaRank ;
+        rr:objectMap [
+            rml:reference "away_team_fifa_rank" ;
+            rr:datatype xsd:integer
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:totalFifaPoints ;
+        rr:objectMap [
+            rml:reference "away_team_total_fifa_points" ;
+            rr:datatype xsd:integer
+        ]
+    ] .
+
+<#TournamentMapping>
+    rml:logicalSource [
+        rml:source "international_matches.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+
+    rr:subjectMap [
+        rr:template "http://example.com/international-matches/tournament/{tournament}" ;
+        rr:class ex:Tournament
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ex:tournamentName ;
+        rr:objectMap [
+            rml:reference "tournament" ;
+            rr:datatype xsd:string
+        ]
+    ] .
